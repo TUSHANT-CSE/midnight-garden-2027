@@ -391,6 +391,7 @@
 
   let countdownMode = "newyear";
   let midnightMomentStaged = Date.now() >= NEW_YEAR_DATE.getTime();
+  let midnightDelivered = false;
 
   function pad(n) {
     return String(Math.max(0, Math.floor(n))).padStart(2, "0");
@@ -419,10 +420,21 @@
     clock.dateTime = now.toISOString();
     cdCaption.textContent = countdownMode === "birthday" ? "June 20 · your eighteenth chapter" : "opens at exactly 12:00 AM, 1 January 2027";
     cdGrid.classList.toggle("has-days", diff >= 86400000);
-    if (NEW_YEAR_DATE.getTime() - now.getTime() <= 3600 && !midnightMomentStaged) {
-      midnightMomentStaged = true;
-      showToast("Three seconds to midnight — make a wish, Fae.");
-      runMidnightMoment();
+    const toNewYear = NEW_YEAR_DATE.getTime() - now.getTime();
+    if (toNewYear <= 3600 && !midnightMomentStaged) {
+      if (toNewYear > 0 && !document.hidden) {
+        midnightMomentStaged = true;
+        showToast("Three seconds to midnight — make a wish, Fae.");
+        runMidnightMoment();
+      } else if (toNewYear <= 0) {
+        // A hidden tab gets its timers throttled to about one a minute, so the 1s tick can miss
+        // midnight entirely. Replaying a stale 3-2-1 would be wrong; the moment has simply spent
+        // itself, so hand her the letter against the real clock the moment the page runs again.
+        midnightMomentStaged = true;
+        midnightDelivered = true;
+        showToast("Happy New Year, Fae. This moment belongs to you.");
+        openLetter();
+      }
     }
 
     if (diff <= 0) {
@@ -465,6 +477,23 @@
     updateCountdown();
   }
 
+  // Throttled timers mean a backgrounded tab can sit on a stale clock for a minute. Coming back
+  // re-reads the wall clock at once, and delivers the letter if midnight passed while she was away.
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    updateCountdown();
+    if (
+      midnightMomentStaged &&
+      !midnightDelivered &&
+      !letterDialog.open &&
+      !letterOpening &&
+      Date.now() >= NEW_YEAR_DATE.getTime()
+    ) {
+      midnightDelivered = true;
+      openLetter();
+    }
+  });
+
   if (cdTabNewYear) cdTabNewYear.addEventListener("click", () => setCountdownMode("newyear"));
   if (cdTabBirthday) cdTabBirthday.addEventListener("click", () => setCountdownMode("birthday"));
 
@@ -505,6 +534,7 @@
         overlayNum.textContent = label;
         overlayCap.textContent = caption;
         if (index === steps.length - 1) {
+          midnightDelivered = true;
           showToast("Happy New Year, Fae. This moment belongs to you.");
           openLetter();
         }
