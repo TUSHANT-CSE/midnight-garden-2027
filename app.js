@@ -261,7 +261,7 @@
       container: document.body,
       zIndex: -1,
       interactive: false,
-      readyTimeout: 30000,
+      readyTimeout: 60000,
     });
     window.FaeAmbience = background;
     const ameFrame = background.frame();

@@ -3,6 +3,13 @@
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
 
+  // A tall phone at 2x is a four-times-larger surface to clear for stars that are two dots wide,
+  // and it shares every frame with the garden video, so touch renders lighter.
+  const TOUCH = window.matchMedia("(pointer: coarse)").matches;
+  const MAX_DPR = TOUCH ? 1.25 : 2;
+  const MIN_FRAME_MS = TOUCH ? 31 : 0;
+  let lastPaint = 0;
+
   const PALETTES = [
     ["#d1fae5", "#6ee7b7", "#10b981"],
     ["#fef3c7", "#f5dc93", "#6ee7b7"],
@@ -25,7 +32,7 @@
 
   let width = 0;
   let height = 0;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
 
   const stars = [];
   const shootingStars = [];
@@ -62,7 +69,7 @@
     if (nextW <= 0 || nextH <= 0) return false;
     width = nextW;
     height = nextH;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     canvas.style.width = `${width}px`;
@@ -1089,6 +1096,11 @@
   }
 
   function frame(now) {
+    if (now - lastPaint < MIN_FRAME_MS) {
+      if (!paused && !document.hidden) animationFrame = requestAnimationFrame(frame);
+      return;
+    }
+    lastPaint = now;
     const dt = Math.min(36, now - lastTime);
     lastTime = now;
 
