@@ -293,32 +293,57 @@
   const musicToggle = document.getElementById("music-toggle");
   if (musicEl && musicToggle) {
     let musicOn = false;
+    let waitingForGesture = false;
     function applyMusic(on) {
       musicOn = on;
       musicToggle.setAttribute("aria-pressed", String(on));
       if (on) musicEl.play().catch(() => musicToggle.setAttribute("aria-pressed", "false"));
       else musicEl.pause();
     }
-    function armMusic(ev) {
+    // The track is 7 MB, so the first tap on a shared mobile link often lands before the browser
+    // has anything to play. Retiring the gesture listeners on that rejected play() used to leave
+    // the page silent forever, so the listeners stay until a play() actually resolves.
+    function startMusic(ev) {
       if (ev && ev.target instanceof Node && musicToggle.contains(ev.target)) return;
-      window.removeEventListener("pointerdown", armMusic);
-      window.removeEventListener("keydown", armMusic);
-      applyMusic(true);
+      musicEl
+        .play()
+        .then(() => {
+          musicOn = true;
+          waitingForGesture = false;
+          musicToggle.setAttribute("aria-pressed", "true");
+          window.removeEventListener("pointerdown", startMusic);
+          window.removeEventListener("keydown", startMusic);
+        })
+        .catch(() => {});
     }
     musicToggle.addEventListener("click", () => applyMusic(!musicOn));
-    // -18.6 LUFS source, so 0.05 reads at about -44.6 LUFS — 16.6 dB under the very first setting.
-    musicEl.volume = 0.05;
+    // -18.6 LUFS source, so 0.28 reads at about -29.9 LUFS: a clear bed under the page that
+    // survives a phone speaker and a laptop lid, and still 11 dB under the recording itself.
+    musicEl.volume = 0.28;
     if (!motionPaused) {
-      musicEl.play()
+      musicEl
+        .play()
         .then(() => {
           musicOn = true;
           musicToggle.setAttribute("aria-pressed", "true");
         })
         .catch(() => {
-          window.addEventListener("pointerdown", armMusic, { passive: true });
-          window.addEventListener("keydown", armMusic);
+          waitingForGesture = true;
+          window.addEventListener("pointerdown", startMusic, { passive: true });
+          window.addEventListener("keydown", startMusic);
         });
+    } else {
+      // Reduced motion asks for stillness on screen, not silence: nothing plays unprompted, but a
+      // deliberate tap anywhere still brings the music.
+      waitingForGesture = true;
+      window.addEventListener("pointerdown", startMusic, { passive: true });
+      window.addEventListener("keydown", startMusic);
     }
+    // A blocked play() at load is often just "not buffered yet", so retry once the data lands
+    // while a gesture is still pending.
+    musicEl.addEventListener("canplay", () => {
+      if (waitingForGesture && musicEl.paused) startMusic();
+    });
   }
 
   // Dual countdown (New Year 2027 & June 20, 2027 Sweet 18th Birthday)
