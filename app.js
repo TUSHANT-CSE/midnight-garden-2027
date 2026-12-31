@@ -286,63 +286,95 @@
   }
 
 
-  // The Love Story instrumental sits under the whole page, trimmed to its quiet body from 0:47 so
-  // the 47-second intro never plays. Browsers refuse sound before a gesture, so the first touch
-  // arms it — and the header toggle is always there to quiet it.
+  // The Love Story instrumental sits under the whole page. The recording opens with ten seconds at
+  // -34.6 dB, which reads as silence on a phone speaker, so playback lives in the body from 0:12
+  // and never returns to that head. Browsers refuse sound before a gesture, so the first touch
+  // arms it, and the header toggle is always there to quiet it.
   const musicEl = document.getElementById("bg-music");
   const musicToggle = document.getElementById("music-toggle");
   if (musicEl && musicToggle) {
+    const MUSIC_LEVEL = 0.45;
+    const MUSIC_START = 12;
     let musicOn = false;
     let waitingForGesture = false;
+    let heldForHidden = false;
+
     function applyMusic(on) {
       musicOn = on;
+      heldForHidden = false;
       musicToggle.setAttribute("aria-pressed", String(on));
-      if (on) musicEl.play().catch(() => musicToggle.setAttribute("aria-pressed", "false"));
+      if (on) musicEl.play().then(disarmGesture).catch(() => musicToggle.setAttribute("aria-pressed", "false"));
       else musicEl.pause();
+    }
+    function musicStarted() {
+      musicOn = true;
+      heldForHidden = false;
+      disarmGesture();
+      musicToggle.setAttribute("aria-pressed", "true");
     }
     // The track is 7 MB, so the first tap on a shared mobile link often lands before the browser
     // has anything to play. Retiring the gesture listeners on that rejected play() used to leave
-    // the page silent forever, so the listeners stay until a play() actually resolves.
+    // the page silent forever, so they stay until a play() actually resolves.
     function startMusic(ev) {
       if (ev && ev.target instanceof Node && musicToggle.contains(ev.target)) return;
-      musicEl
-        .play()
-        .then(() => {
-          musicOn = true;
-          waitingForGesture = false;
-          musicToggle.setAttribute("aria-pressed", "true");
-          window.removeEventListener("pointerdown", startMusic);
-          window.removeEventListener("keydown", startMusic);
-        })
-        .catch(() => {});
+      musicEl.play().then(musicStarted).catch(() => {});
     }
+    function armGesture() {
+      if (waitingForGesture) return;
+      waitingForGesture = true;
+      window.addEventListener("pointerdown", startMusic, { passive: true });
+      window.addEventListener("click", startMusic, { passive: true });
+      window.addEventListener("keydown", startMusic);
+    }
+    function disarmGesture() {
+      waitingForGesture = false;
+      window.removeEventListener("pointerdown", startMusic);
+      window.removeEventListener("click", startMusic);
+      window.removeEventListener("keydown", startMusic);
+    }
+    // Stay inside the audible body: the loop would otherwise wrap back into the silent head.
+    function stayInBody() {
+      if (!isFinite(musicEl.duration) || musicEl.seeking) return;
+      if (musicEl.currentTime < MUSIC_START - 1 || musicEl.currentTime > musicEl.duration - 0.5) {
+        musicEl.currentTime = MUSIC_START;
+      }
+    }
+    musicEl.addEventListener("loadedmetadata", stayInBody);
+    musicEl.addEventListener("timeupdate", stayInBody);
     musicToggle.addEventListener("click", () => applyMusic(!musicOn));
-    // -18.6 LUFS source, so 0.28 reads at about -29.9 LUFS: a clear bed under the page that
-    // survives a phone speaker and a laptop lid, and still 11 dB under the recording itself.
-    musicEl.volume = 0.28;
+    // Body of the recording averages -20.8 dB, so 0.45 lands near -27.7 dB with peaks at -12.9 dBFS:
+    // clearly present on a phone speaker and a laptop lid, with no clipping.
+    musicEl.volume = MUSIC_LEVEL;
     if (!motionPaused) {
       musicEl
         .play()
-        .then(() => {
-          musicOn = true;
-          musicToggle.setAttribute("aria-pressed", "true");
-        })
+        .then(musicStarted)
         .catch(() => {
-          waitingForGesture = true;
-          window.addEventListener("pointerdown", startMusic, { passive: true });
-          window.addEventListener("keydown", startMusic);
+          armGesture();
+          showToast("Tap anywhere to wake the music \u266a");
         });
     } else {
       // Reduced motion asks for stillness on screen, not silence: nothing plays unprompted, but a
       // deliberate tap anywhere still brings the music.
-      waitingForGesture = true;
-      window.addEventListener("pointerdown", startMusic, { passive: true });
-      window.addEventListener("keydown", startMusic);
+      armGesture();
     }
     // A blocked play() at load is often just "not buffered yet", so retry once the data lands
     // while a gesture is still pending.
     musicEl.addEventListener("canplay", () => {
       if (waitingForGesture && musicEl.paused) startMusic();
+    });
+    // Leaving the tab hands the audio back to her; coming back resumes only if she had it playing.
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        heldForHidden = !musicEl.paused;
+        if (heldForHidden) musicEl.pause();
+      } else if (heldForHidden) {
+        musicEl.play().then(musicStarted).catch(() => {
+          heldForHidden = false;
+          musicToggle.setAttribute("aria-pressed", "false");
+          armGesture();
+        });
+      }
     });
   }
 
