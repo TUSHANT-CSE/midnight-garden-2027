@@ -1,5 +1,7 @@
 (() => {
-  const NEW_YEAR_DATE = new Date(2027, 0, 1, 0, 0, 0);
+  // Pinned to IST midnight, not to each viewer’s own clock, so the letter lands on one
+  // instant for everyone. Date.UTC(2026, 11, 31, 18, 30) is 1 Jan 2027 00:00 +05:30.
+  const NEW_YEAR_DATE = new Date(Date.UTC(2026, 11, 31, 18, 30));
   const BIRTHDAY_DATE = new Date(2027, 5, 20, 0, 0, 0); // June 20, 2027 — turning 18!
   const STORAGE_MONTHS = "fae_2027_months_v2";
   const STORAGE_PETALS = "fae_2027_petals_v1";
@@ -418,7 +420,7 @@
     const clock = document.getElementById("header-clock");
     clock.textContent = `${now.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(/,/g, "")}  ${now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}`;
     clock.dateTime = now.toISOString();
-    cdCaption.textContent = countdownMode === "birthday" ? "June 20 · your eighteenth chapter" : "opens at exactly 12:00 AM, 1 January 2027";
+    cdCaption.textContent = countdownMode === "birthday" ? "June 20 · your eighteenth chapter" : "opens at exactly 12:00 AM IST, 1 January 2027";
     cdGrid.classList.toggle("has-days", diff >= 86400000);
     const toNewYear = NEW_YEAR_DATE.getTime() - now.getTime();
     if (toNewYear <= 3600 && !midnightMomentStaged) {
