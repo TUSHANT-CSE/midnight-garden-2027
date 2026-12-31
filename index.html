@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A letter for Fae · Midnight, 2027</title>
+  <meta name="theme-color" content="#07271b" />
+  <meta name="description" content="A midnight letter, 365 days of 2027 worth keeping, and a sky full of flowers for Fae. Happy New Year 2027." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Great+Vibes&family=Caveat:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <div id="ame-fallback" aria-hidden="true"></div>
+  <canvas id="sky-canvas" aria-label="Interactive emerald midnight sky with Gemini twin stars, blooming flowers, drifting petals, fireworks, and wish lanterns"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <a class="brand-mark" href="#top">a letter for <em>Fae</em></a>
+    <div class="header-right">
+      <button type="button" id="music-toggle" class="music-toggle" aria-pressed="false">
+        <span class="music-note" aria-hidden="true">♪</span><span class="music-word">theme</span>
+      </button>
+      <time id="header-clock">Thu 31 Dec</time>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Fae's midnight letter">
+      <div class="reel-stage">
+        <div class="reel-envelope-wrap interactive-panel">
+          <button type="button" id="envelope-card" class="reel-envelope" aria-label="Try to open Fae's midnight letter" aria-haspopup="dialog" aria-expanded="false" aria-controls="letter-dialog">
+            <span class="envelope-back" aria-hidden="true"></span>
+            <span class="envelope-insert" aria-hidden="true">Heyy, Fae</span>
+            <span class="envelope-fold envelope-fold-left" aria-hidden="true"></span>
+            <span class="envelope-fold envelope-fold-right" aria-hidden="true"></span>
+            <span class="envelope-fold envelope-fold-bottom" aria-hidden="true"></span>
+            <span class="envelope-flap" aria-hidden="true"></span>
+            <canvas id="envelope-botanicals" width="920" height="620" aria-hidden="true"></canvas>
+            <span class="satin-ribbon" aria-hidden="true"></span>
+            <span class="ribbon-tail ribbon-tail-left" aria-hidden="true"></span>
+            <span class="ribbon-tail ribbon-tail-right" aria-hidden="true"></span>
+            <span class="clock-seal" aria-hidden="true">
+              <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="20"/><path d="M30 15v4m15 11h-4M30 45v-4M15 30h4M30 23v8l-6 5"/><circle cx="30" cy="30" r="2"/></svg>
+            </span>
+          </button>
+          <p id="peek-status" class="peek-status" aria-live="polite">A little patience, a little magic.</p>
+          <p class="sky-hint">Tap anywhere in the sky to send up a firework that blooms ✦</p>
+        </div>
+        <div class="reel-copy interactive-panel">
+          <p class="reel-intro">a letter for</p>
+          <h1 class="reel-name">Fae</h1>
+          <div id="countdown-grid" class="reel-countdown" role="timer" aria-live="off">
+            <span class="countdown-days"><span id="cd-days">00</span> days · </span><span id="cd-hours">00</span><span class="time-colon">:</span><span id="cd-minutes">00</span><span class="time-colon">:</span><span id="cd-seconds">00</span>
+          </div>
+          <p id="countdown-caption" class="reel-caption">opens at midnight</p>
+          <p id="countdown-celebrate" class="countdown-celebrate" role="status">Happy New Year, Fae.</p>
+          <div class="countdown-switcher" aria-label="Choose countdown">
+            <button type="button" id="cd-tab-ny" class="cd-tab active" aria-pressed="true">New Year</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" id="cd-tab-bday" class="cd-tab" aria-pressed="false">June 20 · 18</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-foot interactive-panel">
+        <p>Some things are worth waiting for.</p>
+      </div>
+    </section>
+
+    <section id="gemini">
+      <div class="section-head">
+        <span class="eyebrow">Written In Emerald Stars</span>
+        <h2>All the Little Things That Make You, Fae</h2>
+        <p>Every detail of tonight's sky was tuned to your favourite shade, your stars, and your lucky number.</p>
+      </div>
+
+      <div class="celestial-grid interactive-panel">
+        <article class="celestial-card">
+          <span class="celestial-icon" aria-hidden="true">✿</span>
+          <div class="celestial-label">Favourite Colour</div>
+          <h3>Emerald &amp; Jade Green</h3>
+          <p>
+            The colour of fresh blooms, calm forests, and living magic — quiet when you need peace,
+            radiant when you walk into a room.
+          </p>
+        </article>
+
+        <article class="celestial-card">
+          <span class="celestial-icon" aria-hidden="true">♊︎</span>
+          <div class="celestial-label">Zodiac &amp; Rashi</div>
+          <h3>Gemini · Mithuna</h3>
+          <p>
+            Guided by Castor &amp; Pollux in tonight's sky — quick-witted, warm-hearted, endlessly
+            curious, and glowing with twin-star brilliance.
+          </p>
+        </article>
+
+        <article class="celestial-card">
+          <span class="celestial-icon" aria-hidden="true">☀</span>
+          <div class="celestial-label">June 20 · Sweet 18 Ahead</div>
+          <h3>17 Turning 18 in 2027</h3>
+          <p>
+            Born right on summer's brightest solstice eve. This new year carries you straight into
+            your 18th chapter — bold, luminous, and golden.
+          </p>
+        </article>
+
+        <article class="celestial-card">
+          <span class="celestial-icon" aria-hidden="true">⑦</span>
+          <div class="celestial-label">Favourite Number</div>
+          <h3>Lucky Number 7</h3>
+          <p>
+            Seven petals on your lucky blossom, seven blessings sealed inside them, and
+            sevenfold good fortune following every step you take in 2027.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="lucky7">
+      <div class="section-head">
+        <span class="eyebrow">For Your Favourite Number 7</span>
+        <h2>The Lucky 7 Emerald Blossom</h2>
+        <p>Tap the seven buds at the petal tips to open them one by one — or tap the golden 7 in the centre to bloom the whole flower at once.</p>
+      </div>
+
+      <div class="lucky7-wrap interactive-panel">
+        <div id="flower-stage" class="flower-stage" aria-label="Interactive 7-petal emerald blossom">
+          <canvas id="lucky-blossom" class="lucky-blossom" aria-hidden="true"></canvas>
+          <button
+            type="button"
+            id="flower-core"
+            class="flower-core"
+            aria-label="Tap lucky number 7 to bloom all seven petals"
+          >
+            7
+          </button>
+        </div>
+
+        <div class="lucky7-readout">
+          <span id="lucky7-status" class="lucky7-status">0 / 7 lucky petals bloomed ✿</span>
+          <h3 id="lucky7-title" class="lucky7-title">Tap a petal to begin blooming</h3>
+          <p id="lucky7-message" class="lucky7-message">
+            Seven glowing emerald petals hold seven blessings written just for you, Fae. Each petal you
+            open blooms a new flower into tonight's starlit sky, and your twelve monthly wishes wait in
+            the chapters below.
+          </p>
+          <div id="lucky7-dots" class="lucky7-dots" aria-label="Quick select petals 1 to 7"></div>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="letter-dialog" aria-labelledby="letter-heading">
+        <article id="letter-paper" class="letter-paper interactive-panel">
+          <svg class="letter-plane" viewBox="0 0 120 54" fill="none" aria-hidden="true">
+            <path d="M2 40c14 6 22-6 32-4s10 10 20 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 5" />
+            <path d="M118 8 74 22l16 8 12-14-10 22 6 12 6-14z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+          <div class="letter-date">
+            <span>31 December 2026</span>
+            <span class="letter-rule" aria-hidden="true"></span>
+            <span class="letter-dots" aria-hidden="true"></span>
+            <span class="letter-spark" aria-hidden="true">✦</span>
+          </div>
+          <h2 id="letter-heading" class="letter-salutation" tabindex="-1" autofocus>Heyy,</h2>
+          <div class="letter-body">
+            <p>Ahhh... see, I can literally annoy you all day without even trying, but now that I wanna say something nice, I'm like... hum, where do I even start? Anyways, let me yap a little, okie?</p>
+            <p>And you know what I want for you this year? I want you to love every living creature a little more, embrace life as it comes and find happiness in the smallest things.</p>
+            <p>And hum... before you start thinking about cats and dogs, the one reading this letter counts too, so <em class="l-em">be a little kinder to yourself, madam.</em></p>
+            <p>I want you to find meaning in ordinary moments, smile at things that nobody else notices and find peace in places you never expected to.</p>
+            <p class="l-accent">And you know what's funny?</p>
+            <p class="l-script hl">For me, one of those places was our chat.</p>
+            <p>I wonder how many times you put your phone down thinking we'd just had a normal conversation, while on my side of the screen, I was finally feeling a little more like myself.</p>
+            <p>On the days I was depressed, you listened even when I couldn't explain what was wrong. I noticed every little effort you made, even the ones you probably thought meant nothing.</p>
+            <p>Sometimes it was easier to send you a silly reel than to say what I actually wanted to say.</p>
+            <p class="l-script hl">Thank you for making me feel a little less alone.</p>
+            <p class="l-accent">And whenever you think of something beautiful, don't forget to count yourself too, dumbo.</p>
+            <p>And by beautiful, I don't mean your face or your appearance. I've never even seen you, although I'm happy imagining the expressions you're making while reading this. Probably rolling your eyes right now, huh?</p>
+            <p>For me, beauty is the kindness you've shown me, the little efforts you've made, the way you listened to me and how you managed to make some of my worst days a little better without even knowing it.</p>
+            <p>And hum... there's something else I wanna say. Please don't blame yourself for the mistake I made. Because in poetry, we say,</p>
+            <blockquote class="l-quote">“How can I blame the wind for the mess it made when I was the one who opened the window?”</blockquote>
+            <p>In my own words, I'm sorry. That one's on me, and I'll do better.</p>
+            <p>And please, don't be afraid of being alone. A lone wolf isn't necessarily lonely. It's brave, strong and free.</p>
+            <p class="l-accent">Although even a lone wolf can call for backup sometimes, hehe.</p>
+            <p>If you ever feel alone in a room full of people, <em class="l-em">just call me. I'll be there.</em> You don't even have to explain what happened. If all you can send is a dot, I'll do the yapping for both of us.</p>
+            <p class="l-green">And whenever you feel sad, come here. I'll be the sky that holds your clouds. You don't always have to be sunshine to be good company.</p>
+            <p>When the clock hits midnight, make a wish just for yourself. You know the one. And please, <em class="l-em">don't let that damn wish disappear for anyone.</em> You deserve to experience the things you've always dreamed about.</p>
+            <p class="l-verse">In the Bhagavad Gita (2.40), Krishna says, “On this Path, endeavour is never wasted.”</p>
+            <p>Always remember, water breaks through stone through its consistency, one little drop at a time.</p>
+            <p>Even on the days when you only have one drop to give, it counts. Take a break, sleep, cry, complain, annoy me if you want, but please don't give up on yourself, okie?</p>
+            <p>And never compare your timing with anyone else's. <em class="l-em">Every flower has its own time to bloom.</em> Even two flowers on the same branch can open on different mornings.</p>
+            <p class="l-verse">As the Bible says in Ecclesiastes 3:11, “He has made everything beautiful in its time.”</p>
+            <p>And remember, God doesn't forget your prayers. I believe He remembers even the ones you were too tired to repeat. He answers when the time is right.</p>
+            <p class="l-accent l-marker">Ahhh... enough of me acting like an old philosopher now.</p>
+            <p class="l-green">Netflix and games are cool, but what if we actually explore the world together someday?</p>
+            <p>You can have the window seat on the train. I'll be the idiot saying “look, look!” every ten seconds at things you're already looking at.</p>
+            <p>Until then, I hope I get lots of those “heyyy, guess whattt” messages from you. Maybe you finally achieved something you've always wanted to achieve. Maybe you just saw a ridiculously fluffy cat. Either way, I wanna hear the whole story.</p>
+            <p>I hope one random afternoon in 2027, you stop in the middle of whatever you're doing, smile and think,</p>
+            <p class="l-script hl">“Wait, I used to pray for this.”</p>
+            <p class="l-green">And hum... remember that reel you sent me one day? The one that said girlfriend, boyfriend and friend all end with END, so let's be twins?</p>
+            <p class="l-green">Well, dumbo, I see it a little differently.</p>
+            <p class="l-script hl big">To me, END means Effort Never Dies.</p>
+            <p>Sooo, twin, I'll keep making those little efforts to make you smile, listen to your yapping and be there whenever you need me. And as for annoying you, that doesn't require any effort. It comes naturally, hehe.</p>
+            <p class="l-accent">Ahhh... I know I said I'd only yap a little. Clearly, I lied.</p>
+            <p>But before I go back to annoying you, let me say this properly. Out of all the unexpected things that happened this year, meeting you is something I'll always be grateful for.</p>
+            <p class="l-script">I'm really, really glad we met.</p>
+            <p class="l-note">And if you smiled even once while reading this, that's my first 1v1 win of 2027. No arguing, okie?</p>
+            <p class="l-blessing">Be happy, be humble, stay healthy and blessed.</p>
+            <p class="l-close">Happy New Year Fae <span class="l-close-spark" aria-hidden="true">✨</span></p>
+          </div>
+          <div class="letter-signoff">
+            <button type="button" id="reseal-btn" class="reseal-btn">Fold back into envelope</button>
+          </div>
+        </article>
+    </dialog>
+
+    <section id="months">
+      <div class="section-head">
+        <span class="eyebrow">Twelve Blooming Chapters</span>
+        <h2>12 Wishes for Your 2027</h2>
+        <p>Unseal each month — with extra starlight tucked inside June (your 18th birthday month!) and Lucky Month 07.</p>
+        <div class="interactive-panel" style="margin-top: 1rem; display: flex; justify-content: center; gap: 0.7rem; flex-wrap: wrap;">
+          <span id="months-progress" class="progress-pill">0 / 12 months unsealed</span>
+          <button type="button" id="reveal-all-months" class="pill-btn">Unseal All 12</button>
+        </div>
+      </div>
+
+      <div id="months-grid" class="months-grid interactive-panel"></div>
+
+      <div id="month-reader" class="month-reader interactive-panel" role="region" aria-label="Selected month wish" aria-live="polite">
+        <div class="reader-top">
+          <span id="reader-num" class="reader-num"></span>
+          <button type="button" id="reader-close" class="reader-close">Fold away</button>
+        </div>
+        <h3 id="reader-month" class="reader-month"></h3>
+        <p id="reader-badge" class="reader-badge" hidden></p>
+        <div id="reader-body" class="reader-body"></div>
+        <p id="reader-source" class="reader-source" hidden></p>
+      </div>
+
+      <div id="bonus-banner" class="bonus-banner interactive-panel" role="status">
+        <h3>✿ The 13th Wish — Gemini Emerald Bonus ✿</h3>
+        <p>
+          From New Year's midnight through June 20 and all the way to December 31: may you always
+          feel free to bloom at your own pace, Fae — because who you are is already pure magic.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Crafted in emerald starlight &amp; blooming flowers for <strong>Fae</strong> · Gemini ♊︎ · June 20 · Lucky <strong>7</strong> · <strong>2027</strong> ✿
+  </footer>
+
+  <div id="midnight-overlay" class="midnight-overlay" aria-hidden="true">
+    <div id="midnight-num" class="midnight-num">3</div>
+    <div id="midnight-caption" class="midnight-caption">Close your eyes and make a wish, Fae...</div>
+  </div>
+
+  <div id="toast" class="toast-host" role="status" aria-live="polite"></div>
+
+  <audio id="bg-music" src="assets/fae-love-story.mp3" loop preload="auto"></audio>
+
+  <script src="ame-bg/component/ame-background.js"></script>
+  <script src="flowers100.js"></script>
+  <script src="sky.js"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
